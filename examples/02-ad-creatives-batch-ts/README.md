@@ -1,0 +1,37 @@
+# Starter 02: Ad Creatives Batch (TypeScript + `@usemo.com/sdk@0.1.1`)
+
+Generate on-brand ad creatives using `POST /api/v1/collateral/ads-campaign` via `@usemo.com/sdk@0.1.1`. Supports both a Free-tier 1-format starter (`40 cr`) and the full 4-format campaign pack (`160 cr`).
+
+## Credit Cost & Quality Gate
+
+- **`--mode starter` (default):** 1 format (`instagram_square`, 1:1) = `40 cr` (~$1.00). Fits inside the Free tier (`100 cr`).
+- **`--mode pack`:** 4 formats (`instagram_square`, `stories`, `youtube`, `linkedin`) = `160 cr` (~$4.00). Dispatches 4 parallel jobs, one `job_id` per format.
+- **Failed renders:** `$0` charged automatically when quality gates fail.
+
+## Setup & Run
+
+```bash
+cd examples/02-ad-creatives-batch-ts
+npm install
+export USEMO_API_KEY="usemo_..."
+
+# Safe dry-run (checks whoami + prints validated request with X-Idempotency-Key; $0 spent)
+npm run start -- --mode starter --dry-run
+
+# Free-tier 1-format starter (40 cr)
+npm run start -- --mode starter --hook "Cut invoice review time in half" --cta "Start free"
+
+# Full 4-format campaign pack (160 cr)
+npm run start -- --mode pack --hook "Cut invoice review time in half" --cta "Start free"
+```
+
+## Reliability Patterns Shown
+
+- `client.run('account whoami')` verifies workspace identity and remaining credits before submitting.
+- Explicit `idempotency_key: randomUUID()` prevents duplicate charges on retries.
+- Polls every format's `job_id` via `client.run('jobs get', { job_id })` until terminal status.
+- Persists `asset_id` and calls `client.run('assets get', { asset_id })` instead of inventing CDN URLs.
+
+## Reference
+
+- Canonical Agent Job Router: [https://usemo.com/agents/start.md](https://usemo.com/agents/start.md)

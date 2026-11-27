@@ -1,0 +1,29 @@
+# Environment files (never commit real API keys)
+.env
+.env.local
+.env.*.local
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated sample outputs
+output/
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.gif
+
+# OS / Editor
+.DS_Store
+Thumbs.db

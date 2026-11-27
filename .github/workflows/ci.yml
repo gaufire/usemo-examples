@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Node JS/MJS syntax
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "node --check $file"
+            node --check "$file"
+          done < <(find . -path './node_modules' -prune -o \( -name '*.js' -o -name '*.mjs' \) -print0)
+
+      - name: Check Python syntax
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "py_compile $file"
+            python3 -m py_compile "$file"
+          done < <(find . -path './node_modules' -prune -o -name '*.py' -print0)
+
+      - name: Check JSON validity
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "json.tool $file"
+            python3 -m json.tool "$file" > /dev/null
+          done < <(find . -path './node_modules' -prune -o -name '*.json' -print0)
+
+      - name: Typecheck TypeScript starters against @usemo.com/sdk@0.1.1
+        run: |
+          set -euo pipefail
+          for dir in \
+            examples/02-ad-creatives-batch-ts \
+            examples/04-ai-presenter-twin-ts \
+            examples/05-url-to-video-ts \
+            examples/07-ugc-consented-swap-ts
+          do
+            echo "=== Typechecking $dir ==="
+            (cd "$dir" && npm install --no-audit --no-fund && npm run typecheck)
+          done
+          echo "=== Typechecking examples/01-talking-head-nextjs route ==="
+          (cd examples/01-talking-head-nextjs && npm install --no-audit --no-fund && npx tsc --noEmit)
+
+      - name: Guardrails (zero em dashes, zero legacy docs links, zero hardcoded API keys)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          files = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          em_dash = "\u2014"
+          legacy_docs = "docs." + "usemo.com"
+          secret_patterns = [
+              re.compile(r"\busm_[A-Za-z0-9_-]{16,}\b"),
+              re.compile(r"\busemo_[A-Za-z0-9_-]{16,}\b"),
+              re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
+              re.compile(r"\bghp_[A-Za-z0-9]{20,}\b"),
+              re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+          ]
+
+          errors = []
+          for rel in files:
+              p = pathlib.Path(rel)
+              if not p.is_file():
+                  continue
+              text = p.read_text(encoding="utf-8", errors="ignore")
+              if em_dash in text:
+                  errors.append(f"Em dash found in {rel}")
+              if legacy_docs in text:
+                  errors.append(f"Legacy docs URL found in {rel}")
+              for pat in secret_patterns:
+                  if pat.search(text):
+                      errors.append(f"Potential hardcoded secret matching {pat.pattern} in {rel}")
+
+          if errors:
+              for err in errors:
+                  print("FAIL:", err, file=sys.stderr)
+              sys.exit(1)
+
+          print(f"All guardrail checks passed across {len(files)} tracked files.")
+          PY
