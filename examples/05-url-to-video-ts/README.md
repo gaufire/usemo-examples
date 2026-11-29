@@ -4,7 +4,7 @@ Extract brand context (offer, audience, tone) from a website URL via `POST /api/
 
 ## Credit Cost & Quality Gate
 
-- **Cost:** Context extraction + `100 cr` (~$2.50) for the video render; `$0` charged automatically on quality-gate failures.
+- **Cost:** Context extraction + `150 cr` (~$3.75) for the video render; `$0` charged automatically on quality-gate failures.
 - **Storyboard grounding:** Use `--plan-only` (`POST /api/v1/video/storyboard`) to inspect the grounded storyboard before spending render credits. If a synchronous plan returns `shippable: false`, no render credits are spent; refine the brief or brand context first.
 
 ## Setup & Run

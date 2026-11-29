@@ -9,7 +9,7 @@
  * 4. GET  /api/v1/jobs/{job_id}             (bounded polling to terminal state)
  * 5. GET  /api/v1/assets/{asset_id}         (mint fresh signed URL; never invent CDN URLs)
  *
- * Credit cost: ~100 cr per talking-head render ($0 on automated quality-gate failure).
+ * Credit cost: 150 cr per talking-head video ($0 on automated quality-gate failure).
  */
 
 import { randomUUID } from 'node:crypto';
@@ -102,7 +102,7 @@ async function main() {
   const workspaceName = whoami.workspace?.name || whoami.workspace_id || 'unknown';
   const credits = whoami.billing?.credits_remaining ?? whoami.credits_remaining ?? 'unknown';
   console.log(`Workspace: ${workspaceName} | Credits remaining: ${credits}`);
-  console.log('Cost note: Talking-head renders typically cost ~100 cr (~$2.50); $0 charged on gate failure.');
+  console.log('Cost note: A talking-head video costs 150 cr (~$3.75); $0 charged on gate failure.');
 
   // 2. Quote first via POST /api/v1/video/talking-head/quote
   const quotePayload = {

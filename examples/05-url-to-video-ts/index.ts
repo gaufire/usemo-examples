@@ -81,7 +81,7 @@ async function main(): Promise<void> {
   const workspaceName = whoami.workspace?.name || whoami.workspace_id || 'unknown';
   const credits = whoami.billing?.credits_remaining ?? whoami.credits_remaining ?? 'unknown';
   console.log(`Workspace: ${workspaceName} | Credits remaining: ${credits}`);
-  console.log('Cost note: Context extraction + 100 cr video render ($0 charged on gate failure).');
+  console.log('Cost note: Context extraction + 150 cr video render ($0 charged on gate failure).');
 
   const learnKey = randomUUID();
   const videoKey = randomUUID();
