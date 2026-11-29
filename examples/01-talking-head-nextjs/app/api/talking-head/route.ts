@@ -39,7 +39,8 @@ function isValidHttpsUrl(value: unknown): value is string {
  *
  * Pre-flights GET /api/v1/whoami, quotes via POST /api/v1/video/talking-head/quote
  * when dryRun is true, or submits an idempotent POST /api/v1/video/talking-head job.
- * Credit note: 150 cr per talking-head video; $0 charged when quality gates reject.
+ * Credit note: 150 cr per 15 seconds of speech, rounded up; the quote is the most a render
+ * charges; $0 charged when quality gates reject.
  */
 export async function POST(request: Request): Promise<Response> {
   try {
@@ -56,16 +57,17 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const voiceId = body.voice_id || 'onyx';
+    // No voice_id: the API matches a voice to the face.
+    const voiceId = body.voice_id || undefined;
     const aspectRatio = body.aspect_ratio || '16:9';
 
     // 1. Always verify active workspace and credit posture before spending credits.
     const whoami = await client.run('account whoami');
 
-    // 2. Always quote first on dry-run so callers can inspect shots and cost at $0.
+    // 2. Always quote first on dry-run so callers can inspect the speech length and credits at $0.
     const quotePayload: Record<string, unknown> = {
       lines,
-      voice_id: voiceId,
+      ...(voiceId ? { voice_id: voiceId } : {}),
       aspect_ratio: aspectRatio,
       ...(isValidHttpsUrl(body.face_image_url) ? { face_image_url: body.face_image_url } : {}),
     };
@@ -79,7 +81,7 @@ export async function POST(request: Request): Promise<Response> {
         workspace: whoami.workspace ?? null,
         billing: whoami.billing ?? null,
         quote,
-        note: 'No credits spent. Re-send with dryRun: false and a consented adult HTTPS face_image_url to render (150 cr; $0 on gate fail).',
+        note: 'No credits spent. Re-send with dryRun: false and a consented adult HTTPS face_image_url to render (150 cr per 15 seconds of speech, never more than the quote; $0 on gate fail).',
       });
     }
 
@@ -104,7 +106,7 @@ export async function POST(request: Request): Promise<Response> {
       body: {
         face_image_url: body.face_image_url,
         lines,
-        voice_id: voiceId,
+        ...(voiceId ? { voice_id: voiceId } : {}),
         aspect_ratio: aspectRatio,
       },
     });

@@ -4,12 +4,12 @@
  *
  * Workflow:
  * 1. GET  /api/v1/whoami                    (verify workspace + credit balance)
- * 2. POST /api/v1/video/talking-head/quote  (inspect shot count & estimated cost)
+ * 2. POST /api/v1/video/talking-head/quote  (estimated speech seconds & binding credit quote)
  * 3. POST /api/v1/video/talking-head        (submit with X-Idempotency-Key)
  * 4. GET  /api/v1/jobs/{job_id}             (bounded polling to terminal state)
  * 5. GET  /api/v1/assets/{asset_id}         (mint fresh signed URL; never invent CDN URLs)
  *
- * Credit cost: 150 cr per talking-head video ($0 on automated quality-gate failure).
+ * Credit cost: 150 cr per 15 seconds of speech, rounded up ($0 on automated quality-gate failure).
  */
 
 import { randomUUID } from 'node:crypto';
@@ -22,7 +22,7 @@ function parseArgs(argv) {
   const args = {
     dryRun: false,
     faceImageUrl: process.env.USEMO_FACE_IMAGE_URL || '',
-    voiceId: 'onyx',
+    voiceId: '',
     aspectRatio: '16:9',
     lines: [
       'Here is a quick status update on our Q4 release.',
@@ -47,7 +47,7 @@ function parseArgs(argv) {
     } else if (token === '--help' || token === '-h') {
       console.log(`Usage:
   node scripts/demo.mjs --dry-run
-  node scripts/demo.mjs --face-image-url https://your-host/presenter.jpg [--voice-id onyx] [--aspect-ratio 16:9] [--line "Line 1"]`);
+  node scripts/demo.mjs --face-image-url https://your-host/presenter.jpg [--voice-id <voice>] [--aspect-ratio 16:9] [--line "Line 1"]`);
       process.exit(0);
     }
   }
@@ -102,12 +102,14 @@ async function main() {
   const workspaceName = whoami.workspace?.name || whoami.workspace_id || 'unknown';
   const credits = whoami.billing?.credits_remaining ?? whoami.credits_remaining ?? 'unknown';
   console.log(`Workspace: ${workspaceName} | Credits remaining: ${credits}`);
-  console.log('Cost note: A talking-head video costs 150 cr (~$3.75); $0 charged on gate failure.');
+  console.log(
+    'Cost note: 150 cr per 15 seconds of speech (~$3.75 per 150 cr); the quote is the most you pay; $0 charged on gate failure.',
+  );
 
   // 2. Quote first via POST /api/v1/video/talking-head/quote
   const quotePayload = {
     lines: args.lines,
-    voice_id: args.voiceId,
+    ...(args.voiceId ? { voice_id: args.voiceId } : {}),
     aspect_ratio: args.aspectRatio,
     ...(isRealHttpsUrl(args.faceImageUrl) ? { face_image_url: args.faceImageUrl } : {}),
   };
@@ -132,7 +134,7 @@ async function main() {
   const submitBody = {
     face_image_url: args.faceImageUrl,
     lines: args.lines,
-    voice_id: args.voiceId,
+    ...(args.voiceId ? { voice_id: args.voiceId } : {}),
     aspect_ratio: args.aspectRatio,
   };
   console.log(`Submitting talking-head job with X-Idempotency-Key=${idempotencyKey}...`);
