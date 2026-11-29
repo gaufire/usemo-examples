@@ -1,11 +1,11 @@
 # Starter 01: Talking-Head Video (Next.js App Router + Node 20)
 
-Scripted multi-shot talking-head video (`POST /api/v1/video/talking-head`) with quote dry-run (`POST /api/v1/video/talking-head/quote`), `GET /api/v1/whoami` pre-flight check, `X-Idempotency-Key`, and server-side job polling (`GET /api/v1/jobs/{job_id}`).
+Scripted talking-head video (`POST /api/v1/video/talking-head`, one OmniHuman 2.0 take of the whole script) with quote dry-run (`POST /api/v1/video/talking-head/quote`), `GET /api/v1/whoami` pre-flight check, `X-Idempotency-Key`, and server-side job polling (`GET /api/v1/jobs/{job_id}`).
 
 ## Credit Cost & Quality Gate
 
-- **Estimated cost:** `150 cr` (~$3.75 per talking-head video; the Free tier's `150 cr` covers exactly one). Always run `/video/talking-head/quote` first to inspect shot count and estimated cost.
-- **Failed renders:** `$0` charged when automated identity or lip-sync quality gates reject a render.
+- **Cost:** `150 cr` per 15 seconds of speech, rounded up (~$3.75 per 150 cr; up to 60 seconds). The Free tier's `150 cr` covers one video of up to 15 seconds. Always run `/video/talking-head/quote` first: it returns `estimated_credits` and `estimated_speech_sec`, and the render never charges more than that quote (a shorter voice gets the difference back).
+- **Failed renders:** `$0` charged when automated identity, lip-sync or voice-match quality gates reject a render.
 - **Async behavior:** Video rendering runs asynchronously. Poll `GET /api/v1/jobs/{job_id}` until `completed`, `failed`, or `cancelled`.
 
 ## Files
@@ -24,7 +24,6 @@ node examples/01-talking-head-nextjs/scripts/demo.mjs --dry-run
 # 2. Live paid render with your own consented adult face photo HTTPS URL
 node examples/01-talking-head-nextjs/scripts/demo.mjs \
   --face-image-url "https://your-host.example/consented-presenter.jpg" \
-  --voice-id onyx \
   --aspect-ratio 16:9
 ```
 
@@ -48,7 +47,6 @@ curl -sS -X POST http://localhost:3000/api/talking-head \
       "Welcome to our Q4 product update.",
       "Every render runs automated identity and lip-sync checks before delivery."
     ],
-    "voice_id": "onyx",
     "aspect_ratio": "16:9"
   }'
 ```
@@ -64,10 +62,11 @@ curl -sS -X POST http://localhost:3000/api/talking-head \
       "Welcome to our Q4 product update.",
       "Every render runs automated identity and lip-sync checks before delivery."
     ],
-    "voice_id": "onyx",
     "aspect_ratio": "16:9"
   }'
 ```
+
+Leave out `voice_id` to get a voice matched to the face; a picked voice that does not match the face is refused before any spend.
 
 Poll job status:
 

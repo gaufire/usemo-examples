@@ -47,7 +47,7 @@ export USEMO_API_KEY="usemo_..."
 
 | # | Job | Stack | Credit Cost | Run Command |
 |---:|---|---|---|---|
-| 1 | [Talking-head video + quote route](./examples/01-talking-head-nextjs) | Next.js App Router + Node 20 ESM | `150 cr` (~$3.75/render; quote first; `$0` on gate fail) | `node examples/01-talking-head-nextjs/scripts/demo.mjs --dry-run` |
+| 1 | [Talking-head video + quote route](./examples/01-talking-head-nextjs) | Next.js App Router + Node 20 ESM | `150 cr` per 15 s of speech (~$3.75; quote first, never exceeded; `$0` on gate fail) | `node examples/01-talking-head-nextjs/scripts/demo.mjs --dry-run` |
 | 2 | [Ad creatives batch (1-format starter & 4-format pack)](./examples/02-ad-creatives-batch-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | `40 cr` (1-format Free-tier starter) or `160 cr` (4-format pack) | `cd examples/02-ad-creatives-batch-ts && npm install && npm run start -- --mode starter --dry-run` |
 | 3 | [Quality-gated product photos](./examples/03-product-photos-python) | Python 3 stdlib (`urllib`, zero pip deps) | `4 cr` (~$0.10; 25 images on Free `100 cr`; `$0` on gate fail) | `python3 examples/03-product-photos-python/generate_product_photo.py --dry-run` |
 | 4 | [AI presenter / digital twin video](./examples/04-ai-presenter-twin-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | `150 cr` (~$3.75 per twin video; `$0` on gate fail) | `cd examples/04-ai-presenter-twin-ts && npm install && npm run start -- --dry-run` |
