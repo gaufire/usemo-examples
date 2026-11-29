@@ -77,7 +77,7 @@ async function main(): Promise<void> {
   const workspaceName = whoami.workspace?.name || whoami.workspace_id || 'unknown';
   const credits = whoami.billing?.credits_remaining ?? whoami.credits_remaining ?? 'unknown';
   console.log(`Workspace: ${workspaceName} | Credits remaining: ${credits}`);
-  console.log('Cost note: Digital twin render costs 100 cr (~$2.50); $0 charged on gate failure.');
+  console.log('Cost note: A digital twin video costs 150 cr (~$3.75); $0 charged on gate failure.');
 
   // 2. Verify enrolled, authorization-checked twins in this workspace
   const twinsResponse = await client.run('twins list', { status: 'ready', limit: 20 });

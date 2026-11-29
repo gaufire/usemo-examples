@@ -39,7 +39,7 @@ function isValidHttpsUrl(value: unknown): value is string {
  *
  * Pre-flights GET /api/v1/whoami, quotes via POST /api/v1/video/talking-head/quote
  * when dryRun is true, or submits an idempotent POST /api/v1/video/talking-head job.
- * Credit note: ~100 cr per talking-head render; $0 charged when quality gates reject.
+ * Credit note: 150 cr per talking-head video; $0 charged when quality gates reject.
  */
 export async function POST(request: Request): Promise<Response> {
   try {
@@ -79,7 +79,7 @@ export async function POST(request: Request): Promise<Response> {
         workspace: whoami.workspace ?? null,
         billing: whoami.billing ?? null,
         quote,
-        note: 'No credits spent. Re-send with dryRun: false and a consented adult HTTPS face_image_url to render (~100 cr; $0 on gate fail).',
+        note: 'No credits spent. Re-send with dryRun: false and a consented adult HTTPS face_image_url to render (150 cr; $0 on gate fail).',
       });
     }
 

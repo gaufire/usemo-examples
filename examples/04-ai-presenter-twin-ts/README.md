@@ -4,7 +4,7 @@ Render a lip-synced digital twin spokesperson video using `GET /api/v1/twins` an
 
 ## Credit Cost & Authorization Policy
 
-- **Cost:** `100 cr` (~$2.50) per talking-head twin render; `$0` charged automatically if quality gates reject the render.
+- **Cost:** `150 cr` (~$3.75) per talking-head twin video; `$0` charged automatically if quality gates reject the render.
 - **Documented authorization required:** Digital twins can only render enrolled adult likenesses and voices with verified consent records in your workspace ledger (`status: "ready"`). Submitting an unverified, unauthorized, or missing twin returns HTTP `422` fail-closed.
 
 ## Setup & Run
