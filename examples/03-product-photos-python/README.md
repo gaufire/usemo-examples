@@ -4,7 +4,7 @@ Generate a quality-gated product photo via `POST /api/v1/generate` using Python 
 
 ## Credit Cost & Quality Gate
 
-- **Cost:** `4 cr` (~$0.10) per quality-gated image (25 images on the Free tier `100 cr`).
+- **Cost:** `4 cr` (~$0.10) per quality-gated image (37 images on the Free tier `150 cr`).
 - **Failed renders:** `$0` charged automatically when realism, anatomy, or text-legibility gates reject a render.
 
 ## Run (Zero `pip install`)

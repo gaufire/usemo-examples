@@ -4,7 +4,7 @@ Scripted multi-shot talking-head video (`POST /api/v1/video/talking-head`) with 
 
 ## Credit Cost & Quality Gate
 
-- **Estimated cost:** `150 cr` (~$3.75 per talking-head video; more than the Free tier's `100 cr`, so use Creator or higher). Always run `/video/talking-head/quote` first to inspect shot count and estimated cost.
+- **Estimated cost:** `150 cr` (~$3.75 per talking-head video; the Free tier's `150 cr` covers exactly one). Always run `/video/talking-head/quote` first to inspect shot count and estimated cost.
 - **Failed renders:** `$0` charged when automated identity or lip-sync quality gates reject a render.
 - **Async behavior:** Video rendering runs asynchronously. Poll `GET /api/v1/jobs/{job_id}` until `completed`, `failed`, or `cancelled`.
 
