@@ -4,7 +4,7 @@ Generate on-brand ad creatives using `POST /api/v1/collateral/ads-campaign` via 
 
 ## Credit Cost & Quality Gate
 
-- **`--mode starter` (default):** 1 format (`instagram_square`, 1:1) = `40 cr` (~$1.00). Fits inside the Free tier (`100 cr`).
+- **`--mode starter` (default):** 1 format (`instagram_square`, 1:1) = `40 cr` (~$1.00). Fits inside the Free tier (`150 cr`).
 - **`--mode pack`:** 4 formats (`instagram_square`, `stories`, `youtube`, `linkedin`) = `160 cr` (~$4.00). Dispatches 4 parallel jobs, one `job_id` per format.
 - **Failed renders:** `$0` charged automatically when quality gates fail.
 

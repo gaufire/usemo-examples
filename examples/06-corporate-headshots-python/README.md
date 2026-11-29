@@ -4,7 +4,7 @@ Generate an identity-locked `corporate` headshot via `POST /api/v1/image/profile
 
 ## Credit Cost & Appropriate Use
 
-- **Cost:** `5 cr` (~$0.13) per headshot (20 headshots on the Free tier `100 cr`).
+- **Cost:** `5 cr` (~$0.13) per headshot (30 headshots on the Free tier `150 cr`).
 - **Failed renders:** `$0` charged automatically when realism or identity quality gates reject a render.
 - **Policy boundary:** Use only a consented adult photograph. AI-generated portraits are for professional profiles (LinkedIn, company team pages, speaker bios) and must not be used for government IDs, passports, or biometric verification.
 

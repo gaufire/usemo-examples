@@ -11,7 +11,7 @@ Every starter follows UseMo production agent reliability rules:
 
 ## 1-Minute Quickstart
 
-1. Create a workspace API key at [https://app.usemo.com/settings](https://app.usemo.com/settings) (Free tier includes `100 cr`).
+1. Create a workspace API key at [https://app.usemo.com/settings](https://app.usemo.com/settings) (Free tier includes `150 cr`).
 2. Export your key:
 
 ```bash
