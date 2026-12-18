@@ -1,6 +1,6 @@
 # UseMo Examples
 
-Runnable Next.js, TypeScript, and Python starters for the top 7 UseMo workflows using `@usemo.com/sdk@0.1.1`, `@usemo.com/mcp@0.1.1`, and zero-dependency Python 3 standard library HTTP.
+Runnable Next.js, TypeScript, and Python starters for the top 7 UseMo workflows using `@usemo.com/sdk@0.1.2`, `@usemo.com/mcp@0.1.1`, and zero-dependency Python 3 standard library HTTP.
 
 Every starter follows UseMo production agent reliability rules:
 - Calls `GET /api/v1/whoami` (`usemo_whoami`) before any paid action to inspect workspace identity and remaining credits.
@@ -15,7 +15,7 @@ Every starter follows UseMo production agent reliability rules:
 2. Export your key:
 
 ```bash
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 ```
 
 3. Connect your coding agent or run any starter below:
@@ -36,7 +36,7 @@ export USEMO_API_KEY="usemo_..."
       "command": "npx",
       "args": ["-y", "@usemo.com/mcp@0.1.1"],
       "env": {
-        "USEMO_API_KEY": "usemo_..."
+        "USEMO_API_KEY": "usm_..."
       }
     }
   }
@@ -48,12 +48,12 @@ export USEMO_API_KEY="usemo_..."
 | # | Job | Stack | Credit Cost | Run Command |
 |---:|---|---|---|---|
 | 1 | [Talking-head video + quote route](./examples/01-talking-head-nextjs) | Next.js App Router + Node 20 ESM | `150 cr` per 15 s of speech (~$3.75; quote first, never exceeded; `$0` on gate fail) | `node examples/01-talking-head-nextjs/scripts/demo.mjs --dry-run` |
-| 2 | [Ad creatives batch (1-format starter & 4-format pack)](./examples/02-ad-creatives-batch-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | `40 cr` (1-format Free-tier starter) or `160 cr` (4-format pack) | `cd examples/02-ad-creatives-batch-ts && npm install && npm run start -- --mode starter --dry-run` |
-| 3 | [Quality-gated product photos](./examples/03-product-photos-python) | Python 3 stdlib (`urllib`, zero pip deps) | `4 cr` (~$0.10; 25 images on Free `100 cr`; `$0` on gate fail) | `python3 examples/03-product-photos-python/generate_product_photo.py --dry-run` |
-| 4 | [AI presenter / digital twin video](./examples/04-ai-presenter-twin-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | `150 cr` (~$3.75 per twin video; `$0` on gate fail) | `cd examples/04-ai-presenter-twin-ts && npm install && npm run start -- --dry-run` |
-| 5 | [Website URL to brand-grounded video](./examples/05-url-to-video-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | Context extraction + `150 cr` video render (`$0` on gate fail) | `cd examples/05-url-to-video-ts && npm install && npm run start -- --url https://example.com --dry-run` |
-| 6 | [Identity-locked corporate headshots](./examples/06-corporate-headshots-python) | Python 3 stdlib (`urllib`, zero pip deps) | `5 cr` (~$0.13; 20 headshots on Free `100 cr`; `$0` on gate fail) | `python3 examples/06-corporate-headshots-python/generate_headshot.py --dry-run` |
-| 7 | [UGC consented GIF & meme face swaps](./examples/07-ugc-consented-swap-ts) | TypeScript + `@usemo.com/sdk@0.1.1` | `1.5 cr` (meme swap) or `25 cr` (GIF swap); HTTP `422` without consent | `cd examples/07-ugc-consented-swap-ts && npm install && npm run start -- --mode gif --consent-confirmed --dry-run` |
+| 2 | [Ad creatives batch (1-format starter & 4-format pack)](./examples/02-ad-creatives-batch-ts) | TypeScript + `@usemo.com/sdk@0.1.2` | `25 cr` (1-format starter) or `100 cr` (4-format pack, fits Free `150 cr`) | `cd examples/02-ad-creatives-batch-ts && npm install && npm run start -- --mode starter --dry-run` |
+| 3 | [Quality-gated product photos](./examples/03-product-photos-python) | Python 3 stdlib (`urllib`, zero pip deps) | `4 cr` (~$0.10; 37 images on Free `150 cr`; `$0` on gate fail) | `python3 examples/03-product-photos-python/generate_product_photo.py --dry-run` |
+| 4 | [AI presenter / digital twin video](./examples/04-ai-presenter-twin-ts) | TypeScript + `@usemo.com/sdk@0.1.2` | `150 cr` (~$3.75 per twin video; `$0` on gate fail) | `cd examples/04-ai-presenter-twin-ts && npm install && npm run start -- --dry-run` |
+| 5 | [Website URL to brand-grounded video](./examples/05-url-to-video-ts) | TypeScript + `@usemo.com/sdk@0.1.2` | Context extraction + `150 cr` video render (`$0` on gate fail) | `cd examples/05-url-to-video-ts && npm install && npm run start -- --url https://example.com --dry-run` |
+| 6 | [Identity-locked corporate headshots](./examples/06-corporate-headshots-python) | Python 3 stdlib (`urllib`, zero pip deps) | `5 cr` (~$0.13; 30 headshots on Free `150 cr`, plus one free pack on Free; `$0` on gate fail) | `python3 examples/06-corporate-headshots-python/generate_headshot.py --dry-run` |
+| 7 | [UGC consented GIF & meme face swaps](./examples/07-ugc-consented-swap-ts) | TypeScript + `@usemo.com/sdk@0.1.2` | `3 cr` (meme swap) or `25 cr` (GIF swap); HTTP `422` without consent | `cd examples/07-ugc-consented-swap-ts && npm install && npm run start -- --mode gif --consent-confirmed --dry-run` |
 
 Remove `--dry-run` when you are ready to submit a paid render against your workspace credits.
 
@@ -69,7 +69,7 @@ corporate headshots, multi-format ad creatives, or consented reaction swaps, con
 UseMo Job Router at https://usemo.com/agents/start.md before writing code.
 
 - Connect via hosted MCP (`https://api.usemo.com/mcp`), local stdio MCP (`npx -y @usemo.com/mcp@0.1.1`),
-  `@usemo.com/sdk@0.1.1`, or REST (`https://api.usemo.com/api/v1`).
+  `@usemo.com/sdk@0.1.2`, or REST (`https://api.usemo.com/api/v1`).
 - Always call `GET /api/v1/whoami` (`usemo_whoami`) before any paid submission to verify
   workspace, permissions, and remaining credits.
 - Quote or dry-run before spending credits (`POST /api/v1/video/talking-head/quote`,

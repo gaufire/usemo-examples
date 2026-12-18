@@ -30,7 +30,7 @@ function parseArgs(argv: string[]): CliArgs {
     else if (token === '--mode' && argv[i + 1]) {
       const value = argv[++i];
       if (value !== 'gif' && value !== 'meme') {
-        throw new Error(`Invalid --mode "${value}". Use "gif" (25 cr) or "meme" (1.5 cr).`);
+        throw new Error(`Invalid --mode "${value}". Use "gif" (25 cr) or "meme" (3 cr).`);
       }
       args.mode = value;
     } else if (token === '--source-face-url' && argv[i + 1]) args.sourceFaceUrl = argv[++i];
@@ -91,7 +91,7 @@ async function main(): Promise<void> {
   console.log(
     args.mode === 'gif'
       ? 'Cost note: Consented GIF face swap costs 25 cr (~$0.63); $0 on gate failure.'
-      : 'Cost note: Consented meme face swap costs 1.5 cr (~$0.04); $0 on gate failure.',
+      : 'Cost note: Consented meme face swap costs 3 cr (~$0.08); $0 on gate failure.',
   );
 
   // 2. Fail closed unless adult likeness authorization is explicitly confirmed.

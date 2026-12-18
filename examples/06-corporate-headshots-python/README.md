@@ -11,7 +11,7 @@ Generate an identity-locked `corporate` headshot via `POST /api/v1/image/profile
 ## Run (Zero `pip install`)
 
 ```bash
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run (checks GET /api/v1/whoami and previews request + X-Idempotency-Key; $0 spent)
 python3 examples/06-corporate-headshots-python/generate_headshot.py --dry-run

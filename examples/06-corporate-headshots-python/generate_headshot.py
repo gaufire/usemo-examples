@@ -144,7 +144,7 @@ def main() -> int:
     workspace = (who.get("workspace") or {}).get("name") or who.get("workspace_id") or "unknown"
     credits = (who.get("billing") or {}).get("credits_remaining", who.get("credits_remaining", "unknown"))
     print(f"Workspace: {workspace} | Credits remaining: {credits}")
-    print("Cost note: Corporate headshot costs 5 cr (~$0.13; 20 headshots on Free 100 cr); $0 on gate fail.")
+    print("Cost note: Corporate headshot costs 5 cr (~$0.13; 30 headshots on Free 150 cr, plus one free pack on Free); $0 on gate fail.")
 
     idempotency_key = str(uuid.uuid4())
     payload: dict[str, Any] = {

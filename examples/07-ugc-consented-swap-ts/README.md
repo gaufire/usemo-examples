@@ -1,20 +1,20 @@
-# Starter 07: UGC Consented GIF & Meme Face Swaps (TypeScript + `@usemo.com/sdk@0.1.1`)
+# Starter 07: UGC Consented GIF & Meme Face Swaps (TypeScript + `@usemo.com/sdk@0.1.2`)
 
-Create consented reaction GIF swaps (`POST /api/v1/video/gif-face-swap`) or brand-voiced meme swaps (`POST /api/v1/image/meme-face-swap`) using `@usemo.com/sdk@0.1.1`.
+Create consented reaction GIF swaps (`POST /api/v1/video/gif-face-swap`) or brand-voiced meme swaps (`POST /api/v1/image/meme-face-swap`) using `@usemo.com/sdk@0.1.2`.
 
 ## Credit Cost & Fail-Closed Consent Policy (HTTP `422`)
 
-- **Meme face swap (`--mode meme`):** `1.5 cr` (~$0.04); `$0` on quality-gate failure.
+- **Meme face swap (`--mode meme`):** `3 cr` (~$0.08); `$0` on quality-gate failure.
 - **GIF face swap (`--mode gif`):** `25 cr` (~$0.63); `$0` on quality-gate failure.
 - **Mandatory adult likeness authorization:** Every face-swap request MUST include `consent_confirmed: true`, confirming explicit permission from the depicted adult.
-- **Why HTTP `422` happens:** If `consent_confirmed` is missing or `false` (or if media depicts minors, unconsented third parties, or NSFW content), UseMo rejects the request fail-closed with HTTP `422` (`Request validation failed`) and spends `0` credits. In `@usemo.com/sdk@0.1.1`, the local schema validator also enforces `consent_confirmed: true` before sending the request.
+- **Why HTTP `422` happens:** If `consent_confirmed` is missing or `false` (or if media depicts minors, unconsented third parties, or NSFW content), UseMo rejects the request fail-closed with HTTP `422` (`Request validation failed`) and spends `0` credits. In `@usemo.com/sdk@0.1.2`, the local schema validator also enforces `consent_confirmed: true` before sending the request.
 
 ## Setup & Run
 
 ```bash
 cd examples/07-ugc-consented-swap-ts
 npm install
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run: checks whoami and previews a consented GIF swap request ($0 spent)
 npm run start -- --mode gif --consent-confirmed --dry-run
@@ -26,7 +26,7 @@ npm run start -- \
   --source-face-url "https://your-host.example/consented-adult-face.jpg" \
   --target-url "https://your-host.example/reaction.gif"
 
-# 3. Live consented meme face swap (1.5 cr)
+# 3. Live consented meme face swap (3 cr)
 npm run start -- \
   --mode meme \
   --consent-confirmed \

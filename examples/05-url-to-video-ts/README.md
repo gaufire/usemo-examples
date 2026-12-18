@@ -1,6 +1,6 @@
-# Starter 05: Website URL to Brand-Grounded Video (TypeScript + `@usemo.com/sdk@0.1.1`)
+# Starter 05: Website URL to Brand-Grounded Video (TypeScript + `@usemo.com/sdk@0.1.2`)
 
-Extract brand context (offer, audience, tone) from a website URL via `POST /api/v1/context/sources/website`, inspect the profile via `GET /api/v1/context/profile`, and create a brand-grounded video via `POST /api/v1/video/create` using `@usemo.com/sdk@0.1.1`.
+Extract brand context (offer, audience, tone) from a website URL via `POST /api/v1/context/sources/website`, inspect the profile via `GET /api/v1/context/profile`, and create a brand-grounded video via `POST /api/v1/video/create` using `@usemo.com/sdk@0.1.2`.
 
 ## Credit Cost & Quality Gate
 
@@ -12,7 +12,7 @@ Extract brand context (offer, audience, tone) from a website URL via `POST /api/
 ```bash
 cd examples/05-url-to-video-ts
 npm install
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run: checks whoami and previews both brand-learn and video-create payloads ($0 spent)
 npm run start -- --url https://your-company.example --dry-run
