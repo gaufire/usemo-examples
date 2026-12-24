@@ -1,6 +1,6 @@
-# Starter 04: AI Presenter / Digital Twin Video (TypeScript + `@usemo.com/sdk@0.1.1`)
+# Starter 04: AI Presenter / Digital Twin Video (TypeScript + `@usemo.com/sdk@0.1.2`)
 
-Render a lip-synced digital twin spokesperson video using `GET /api/v1/twins` and `POST /api/v1/video/script-to-video` via `@usemo.com/sdk@0.1.1`.
+Render a lip-synced digital twin spokesperson video using `GET /api/v1/twins` and `POST /api/v1/video/script-to-video` via `@usemo.com/sdk@0.1.2`.
 
 ## Credit Cost & Authorization Policy
 
@@ -12,7 +12,7 @@ Render a lip-synced digital twin spokesperson video using `GET /api/v1/twins` an
 ```bash
 cd examples/04-ai-presenter-twin-ts
 npm install
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run: runs whoami, lists ready twins in your workspace, and previews payload ($0 spent)
 npm run start -- --dry-run

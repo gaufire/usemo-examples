@@ -10,7 +10,7 @@ Generate a quality-gated product photo via `POST /api/v1/generate` using Python 
 ## Run (Zero `pip install`)
 
 ```bash
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run (checks GET /api/v1/whoami and prints request + X-Idempotency-Key; $0 spent)
 python3 examples/03-product-photos-python/generate_product_photo.py --dry-run

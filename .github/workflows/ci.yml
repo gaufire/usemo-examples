@@ -46,7 +46,7 @@ jobs:
             python3 -m json.tool "$file" > /dev/null
           done < <(find . -path './node_modules' -prune -o -name '*.json' -print0)
 
-      - name: Typecheck TypeScript starters against @usemo.com/sdk@0.1.1
+      - name: Typecheck TypeScript starters against @usemo.com/sdk@0.1.2
         run: |
           set -euo pipefail
           for dir in \

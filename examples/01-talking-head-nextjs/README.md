@@ -16,7 +16,7 @@ Scripted talking-head video (`POST /api/v1/video/talking-head`, one OmniHuman 2.
 ## Quick Run (Standalone Demo, Zero Install)
 
 ```bash
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 
 # 1. Safe dry-run: calls GET /api/v1/whoami and POST /api/v1/video/talking-head/quote ($0 spent)
 node examples/01-talking-head-nextjs/scripts/demo.mjs --dry-run
@@ -32,7 +32,7 @@ node examples/01-talking-head-nextjs/scripts/demo.mjs \
 ```bash
 cd examples/01-talking-head-nextjs
 npm install
-export USEMO_API_KEY="usemo_..."
+export USEMO_API_KEY="usm_..."
 npm run dev
 ```
 

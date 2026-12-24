@@ -16,11 +16,11 @@ interface CliArgs {
 const MODE_FORMATS: Record<CampaignMode, { formats: AdFormat[]; estimatedCredits: number }> = {
   starter: {
     formats: ['instagram_square'],
-    estimatedCredits: 40,
+    estimatedCredits: 25,
   },
   pack: {
     formats: ['instagram_square', 'stories', 'youtube', 'linkedin'],
-    estimatedCredits: 160,
+    estimatedCredits: 100,
   },
 };
 
@@ -39,7 +39,7 @@ function parseArgs(argv: string[]): CliArgs {
     else if (token === '--mode' && argv[i + 1]) {
       const value = argv[++i];
       if (value !== 'starter' && value !== 'pack') {
-        throw new Error(`Invalid --mode "${value}". Use "starter" (40 cr) or "pack" (160 cr).`);
+        throw new Error(`Invalid --mode "${value}". Use "starter" (25 cr) or "pack" (100 cr).`);
       }
       args.mode = value;
     } else if (token === '--hook' && argv[i + 1]) args.hook = argv[++i];
@@ -95,7 +95,7 @@ async function main(): Promise<void> {
 
   if (typeof creditsRemaining === 'number' && creditsRemaining < preset.estimatedCredits && !args.dryRun) {
     console.error(
-      `Insufficient credits (${creditsRemaining} cr available, ${preset.estimatedCredits} cr needed). Use --mode starter (40 cr) or top up credits.`,
+      `Insufficient credits (${creditsRemaining} cr available, ${preset.estimatedCredits} cr needed). Use --mode starter (25 cr) or top up credits.`,
     );
     process.exit(2);
   }
